@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 
 	dir = Input.get_axis("left", "right")
 	if dir:
-		#samples current_accn/max_accn to generte values between 0 and 1
+		#samples current_accn/max_accn to generate values between 0 and 1
 		if velocity.x < 0 && dir > 0: velocity.x = -5
 		if velocity.x > 0 && dir < 0: velocity.x = 5
 		velocity.x = move_toward(velocity.x, speed * dir, max_accn * accn_curve.sample(accn/max_accn) * delta)

@@ -24,6 +24,7 @@ buses/default_bus_layout=""
 PlayerDat="*uid://h22a2s4ltqo3"
 Transition="*uid://c5v8l07kd42k2"
 SignalBus="*uid://cc2gbnco6i46b"
+DialogueManager="*uid://dodqvbbt0ktm2"
 
 [file_customization]
 

@@ -2,21 +2,24 @@ extends StaticBody2D
    
 @onready var npc_data : NPC
 var npc_name : String
+var interactions : int = 0
 
-var dialogues : Array #stores dialogues from json file [String]
+var dialogues : Array #stores dialogues from json file
 
 @onready var sprite := $sprite
 @onready var hitbox := $InteractableHitboxComponent
 
 func _ready() -> void:
 	npc_name = npc_data.name
-	sprite.texture = npc_data.texture #preload("res://assets/world/rpg/foliage/rock_pilgrim16.png")
+	sprite.texture = npc_data.texture
 	
 	hitbox.key_pressed.connect(interact)
 
 func interact():
 	if !hitbox.is_overlapping:
 		return
+	# FUTURE: connect this to text box
+	DialogueManager.create_dialogue(get_dialogues())
 	print(get_dialogues())
 
 func get_dialogues() -> Array:
@@ -35,7 +38,7 @@ func load_json(path : String) -> Dictionary:
 	
 	if !file:
 		printerr("invalid file")
-		return {}	
+		return {}
 	
 	var dialogue_file = file.get_as_text()
 	file.close()
